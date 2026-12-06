@@ -332,6 +332,49 @@
       font-size: 1.23rem;
       font-weight: 500;
     }
+    .product-details {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .product-details summary {
+      padding: 10px 0;
+      color: #694b2e;
+      cursor: pointer;
+      font-size: .7rem;
+      font-weight: 700;
+      list-style: none;
+    }
+    .product-details summary::-webkit-details-marker { display: none; }
+    .product-details summary::after { float: right; color: var(--gold); content: "+"; }
+    .product-details[open] summary::after { content: "−"; }
+    .product-description {
+      margin: 0 0 13px;
+      color: #62574c;
+      font-size: .74rem;
+      line-height: 1.6;
+    }
+    .product-notes-title {
+      margin: 0 0 7px;
+      font-size: .68rem;
+      font-weight: 700;
+    }
+    .product-notes {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      font-size: .68rem;
+      line-height: 1.5;
+    }
+    .product-notes dt { display: inline; font-weight: 700; }
+    .product-notes dd { display: inline; margin: 0; }
+    .product-inci {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .66rem;
+      line-height: 1.5;
+    }
     .product-bottom {
       display: flex;
       align-items: center;
@@ -581,6 +624,17 @@
           <div class="product-info">
             <p class="product-family">Boisé · Ambré · Mixte</p>
             <h3>Oud velours</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Le caractère profond du oud s’adoucit au contact de l’ambre et des bois précieux, pour un sillage enveloppant et élégant.</p>
+              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Bergamote, poivre rose</dd></div>
+                <div><dt>Cœur :</dt> <dd>Rose, safran</dd></div>
+                <div><dt>Fond :</dt> <dd>Oud, ambre, patchouli</dd></div>
+              </dl>
+              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
+            </details>
             <div class="product-bottom"><span class="price">29,90 €</span><button class="add-button" type="button" data-product="Oud velours">Ajouter au panier</button></div>
           </div>
         </article>
@@ -592,6 +646,17 @@
           <div class="product-info">
             <p class="product-family">Floral · Rosé · Féminin</p>
             <h3>Rose de Damas</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Une rose lumineuse et délicate, réveillée par des accents fruités puis enveloppée de muscs doux.</p>
+              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Litchi, bergamote</dd></div>
+                <div><dt>Cœur :</dt> <dd>Rose de Damas, pivoine</dd></div>
+                <div><dt>Fond :</dt> <dd>Musc blanc, cèdre</dd></div>
+              </dl>
+              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
+            </details>
             <div class="product-bottom"><span class="price">24,90 €</span><button class="add-button" type="button" data-product="Rose de Damas">Ajouter au panier</button></div>
           </div>
         </article>
@@ -603,6 +668,17 @@
           <div class="product-info">
             <p class="product-family">Vanillé · Ambré · Mixte</p>
             <h3>Ambre solaire</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Une fragrance solaire où la douceur de la vanille se mêle à l’éclat des agrumes et à la chaleur d’un fond ambré.</p>
+              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Mandarine, bergamote</dd></div>
+                <div><dt>Cœur :</dt> <dd>Jasmin, fleur d’oranger</dd></div>
+                <div><dt>Fond :</dt> <dd>Ambre, vanille, benjoin</dd></div>
+              </dl>
+              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
+            </details>
             <div class="product-bottom"><span class="price">27,50 €</span><button class="add-button" type="button" data-product="Ambre solaire">Ajouter au panier</button></div>
           </div>
         </article>
@@ -614,6 +690,17 @@
           <div class="product-info">
             <p class="product-family">Épicé · Boisé · Mixte</p>
             <h3>Nuit de Santal</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Le santal crémeux se laisse traverser par des épices chaudes et un souffle d’encens, pour un sillage profond et contrasté.</p>
+              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Cardamome, poivre noir</dd></div>
+                <div><dt>Cœur :</dt> <dd>Santal, encens</dd></div>
+                <div><dt>Fond :</dt> <dd>Cèdre, fève tonka</dd></div>
+              </dl>
+              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
+            </details>
             <div class="product-bottom"><span class="price">32,00 €</span><button class="add-button" type="button" data-product="Nuit de Santal">Ajouter au panier</button></div>
           </div>
         </article>
