@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181411">
-  <meta name="description" content="Découvrez Natur-elle : des parfums orientaux de caractère, inspirés du luxe et proposés à prix doux.">
+  <meta name="description" content="Découvrez les parfums orientaux incontournables : Lattafa, Swiss Arabian, Rasasi et Al Haramain, à prix indicatifs en CHF.">
   <title>Natur-elle — L’élégance orientale, naturellement</title>
   <style>
     :root {
@@ -288,6 +288,12 @@
       font-weight: 400;
       letter-spacing: -.035em;
     }
+    .section-note {
+      margin: -20px 0 34px;
+      color: var(--muted);
+      font-size: .73rem;
+      line-height: 1.6;
+    }
     .products {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -367,14 +373,6 @@
     }
     .product-notes dt { display: inline; font-weight: 700; }
     .product-notes dd { display: inline; margin: 0; }
-    .product-inci {
-      margin: 12px 0 0;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .66rem;
-      line-height: 1.5;
-    }
     .product-bottom {
       display: flex;
       align-items: center;
@@ -403,7 +401,7 @@
       min-height: 350px;
       background:
         linear-gradient(90deg, rgba(32, 24, 21, .08), rgba(32, 24, 21, .15)),
-        url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=85") center 48% / cover;
+        url("images/attar-shop.jpg") center 48% / cover;
     }
     .story-copy {
       align-self: center;
@@ -489,6 +487,15 @@
     .site-footer .brand-note { color: #b5a99e; }
     .footer-links { display: flex; gap: 22px; }
     .footer-links a:hover { color: var(--gold-light); }
+    .image-credits {
+      padding: 14px 7.3%;
+      color: #b5a99e;
+      background: #211a19;
+      font-size: .62rem;
+      line-height: 1.7;
+    }
+    .image-credits a { text-decoration: underline; text-underline-offset: 2px; }
+    .image-credits a:hover { color: var(--gold-light); }
     .toast {
       position: fixed;
       z-index: 5;
@@ -517,6 +524,7 @@
       .product-image { height: clamp(250px, 48vw, 390px); }
       .story-copy { padding: 48px 8%; }
       .newsletter, .site-footer { padding-right: 5%; padding-left: 5%; }
+      .image-credits { padding-right: 5%; padding-left: 5%; }
     }
     @media (max-width: 560px) {
       .announcement { font-size: .59rem; letter-spacing: .08em; }
@@ -591,7 +599,7 @@
       </div>
       <div class="hero-art" aria-label="Flacon de parfum ambré">
         <div class="hero-bottle">
-          <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85" alt="Flacon de parfum aux reflets ambrés" fetchpriority="high">
+          <img src="images/attar-1.jpg" alt="Flacon d’attar ambré dans une boutique de parfums orientaux" fetchpriority="high">
           <div class="bottle-label">
             <strong>Oud précieux</strong>
             <span>EAU DE PARFUM · 50 ML</span>
@@ -611,104 +619,185 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Nos trésors parfumés</p>
-          <h2 id="collection-title">La collection</h2>
+          <h2 id="collection-title">Les incontournables</h2>
         </div>
-        <p class="eyebrow">Des essences à prix doux</p>
+        <p class="eyebrow">Des maisons iconiques</p>
       </div>
+      <p class="section-note">Une sélection de parfums orientaux parmi les plus recherchés en ligne. Prix indicatifs en CHF, à confirmer selon le vendeur et la disponibilité. Visuels d’ambiance non contractuels : ils ne représentent pas les packagings exacts.</p>
       <div class="products">
         <article class="product-card">
           <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80" alt="Flacon précieux de parfum Oud velours" loading="lazy">
+            <img src="images/attar-1.jpg" alt="Photo d’ambiance d’un flacon d’attar ambré" loading="lazy">
             <span class="product-tag">Best-seller</span>
           </div>
           <div class="product-info">
-            <p class="product-family">Boisé · Ambré · Mixte</p>
-            <h3>Oud velours</h3>
+            <p class="product-family">Lattafa · Eau de parfum · 100 ml</p>
+            <h3>Khamrah</h3>
             <details class="product-details">
               <summary>Découvrir le parfum</summary>
-              <p class="product-description">Le caractère profond du oud s’adoucit au contact de l’ambre et des bois précieux, pour un sillage enveloppant et élégant.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <p class="product-description">Un gourmand oriental généreux, entre épices chaudes, dattes et douceur vanillée.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
               <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Bergamote, poivre rose</dd></div>
-                <div><dt>Cœur :</dt> <dd>Rose, safran</dd></div>
-                <div><dt>Fond :</dt> <dd>Oud, ambre, patchouli</dd></div>
+                <div><dt>Tête :</dt> <dd>Cannelle, noix de muscade</dd></div>
+                <div><dt>Cœur :</dt> <dd>Dattes, praline, tubéreuse</dd></div>
+                <div><dt>Fond :</dt> <dd>Vanille, fève tonka, benjoin</dd></div>
               </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
             </details>
-            <div class="product-bottom"><span class="price">29,90 €</span><button class="add-button" type="button" data-product="Oud velours">Ajouter au panier</button></div>
+            <div class="product-bottom"><span class="price">CHF 42.90</span><button class="add-button" type="button" data-product="Lattafa Khamrah">Ajouter au panier</button></div>
           </div>
         </article>
         <article class="product-card">
           <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80" alt="Flacon de parfum Rose de Damas" loading="lazy">
-            <span class="product-tag">Édition douce</span>
+            <img src="images/attar-5.jpg" alt="Photo d’ambiance d’un flacon de parfum en verre ouvragé" loading="lazy">
+            <span class="product-tag">Favori gourmand</span>
           </div>
           <div class="product-info">
-            <p class="product-family">Floral · Rosé · Féminin</p>
-            <h3>Rose de Damas</h3>
+            <p class="product-family">Lattafa · Eau de parfum · 100 ml</p>
+            <h3>Yara</h3>
             <details class="product-details">
               <summary>Découvrir le parfum</summary>
-              <p class="product-description">Une rose lumineuse et délicate, réveillée par des accents fruités puis enveloppée de muscs doux.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <p class="product-description">Une fragrance douce et lumineuse, aux accents fruités, floraux et crémeux.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
               <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Litchi, bergamote</dd></div>
-                <div><dt>Cœur :</dt> <dd>Rose de Damas, pivoine</dd></div>
-                <div><dt>Fond :</dt> <dd>Musc blanc, cèdre</dd></div>
+                <div><dt>Tête :</dt> <dd>Mandarine, héliotrope</dd></div>
+                <div><dt>Cœur :</dt> <dd>Orchidée, notes gourmandes</dd></div>
+                <div><dt>Fond :</dt> <dd>Vanille, bois de santal, musc</dd></div>
               </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
             </details>
-            <div class="product-bottom"><span class="price">24,90 €</span><button class="add-button" type="button" data-product="Rose de Damas">Ajouter au panier</button></div>
+            <div class="product-bottom"><span class="price">CHF 29.90</span><button class="add-button" type="button" data-product="Lattafa Yara">Ajouter au panier</button></div>
           </div>
         </article>
         <article class="product-card">
           <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=80" alt="Flacon de parfum Ambre solaire" loading="lazy">
-            <span class="product-tag">Coup de cœur</span>
-          </div>
-          <div class="product-info">
-            <p class="product-family">Vanillé · Ambré · Mixte</p>
-            <h3>Ambre solaire</h3>
-            <details class="product-details">
-              <summary>Découvrir le parfum</summary>
-              <p class="product-description">Une fragrance solaire où la douceur de la vanille se mêle à l’éclat des agrumes et à la chaleur d’un fond ambré.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
-              <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Mandarine, bergamote</dd></div>
-                <div><dt>Cœur :</dt> <dd>Jasmin, fleur d’oranger</dd></div>
-                <div><dt>Fond :</dt> <dd>Ambre, vanille, benjoin</dd></div>
-              </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
-            </details>
-            <div class="product-bottom"><span class="price">27,50 €</span><button class="add-button" type="button" data-product="Ambre solaire">Ajouter au panier</button></div>
-          </div>
-        </article>
-        <article class="product-card">
-          <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80" alt="Flacon de parfum Nuit de Santal" loading="lazy">
+            <img src="images/attar-2.jpg" alt="Photo d’ambiance de petits flacons de parfums orientaux" loading="lazy">
             <span class="product-tag">Sillage intense</span>
           </div>
           <div class="product-info">
-            <p class="product-family">Épicé · Boisé · Mixte</p>
-            <h3>Nuit de Santal</h3>
+            <p class="product-family">Lattafa · Eau de parfum · 100 ml</p>
+            <h3>Asad</h3>
             <details class="product-details">
               <summary>Découvrir le parfum</summary>
-              <p class="product-description">Le santal crémeux se laisse traverser par des épices chaudes et un souffle d’encens, pour un sillage profond et contrasté.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
+              <p class="product-description">Un accord masculin épicé et affirmé, où le poivre et le tabac rencontrent une base ambrée.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
               <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Cardamome, poivre noir</dd></div>
-                <div><dt>Cœur :</dt> <dd>Santal, encens</dd></div>
-                <div><dt>Fond :</dt> <dd>Cèdre, fève tonka</dd></div>
+                <div><dt>Tête :</dt> <dd>Poivre noir, ananas, tabac</dd></div>
+                <div><dt>Cœur :</dt> <dd>Café, patchouli, iris</dd></div>
+                <div><dt>Fond :</dt> <dd>Ambre, vanille, bois secs</dd></div>
               </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
             </details>
-            <div class="product-bottom"><span class="price">32,00 €</span><button class="add-button" type="button" data-product="Nuit de Santal">Ajouter au panier</button></div>
+            <div class="product-bottom"><span class="price">CHF 27.90</span><button class="add-button" type="button" data-product="Lattafa Asad">Ajouter au panier</button></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/attar-shop.jpg" alt="Photo d’ambiance de flacons de parfums orientaux présentés en boutique" loading="lazy">
+            <span class="product-tag">Oud iconique</span>
+          </div>
+          <div class="product-info">
+            <p class="product-family">Lattafa · Eau de parfum · 100 ml</p>
+            <h3>Bade’e Al Oud — Oud for Glory</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Un oud puissant et sophistiqué, relevé de safran et d’épices aromatiques.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Safran, noix de muscade, lavande</dd></div>
+                <div><dt>Cœur :</dt> <dd>Oud, patchouli</dd></div>
+                <div><dt>Fond :</dt> <dd>Oud, patchouli, musc</dd></div>
+              </dl>
+            </details>
+            <div class="product-bottom"><span class="price">CHF 39.90</span><button class="add-button" type="button" data-product="Bade’e Al Oud — Oud for Glory">Ajouter au panier</button></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/attar-4.jpg" alt="Photo d’ambiance d’un flacon ambré de parfum" loading="lazy">
+            <span class="product-tag">Oud &amp; douceur</span>
+          </div>
+          <div class="product-info">
+            <p class="product-family">Swiss Arabian · Eau de parfum · 75 ml</p>
+            <h3>Shaghaf Oud</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">La chaleur du oud et du safran s’arrondit en un accord gourmand, riche et enveloppant.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Safran</dd></div>
+                <div><dt>Cœur :</dt> <dd>Oud, rose</dd></div>
+                <div><dt>Fond :</dt> <dd>Praline, vanille, oud</dd></div>
+              </dl>
+            </details>
+            <div class="product-bottom"><span class="price">CHF 49.90</span><button class="add-button" type="button" data-product="Swiss Arabian Shaghaf Oud">Ajouter au panier</button></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/attar-3.jpg" alt="Photo d’ambiance d’un flacon de parfum transparent" loading="lazy">
+            <span class="product-tag">Best-seller frais</span>
+          </div>
+          <div class="product-info">
+            <p class="product-family">Rasasi · Eau de parfum · 100 ml</p>
+            <h3>Hawas for Him</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Un parfum frais et aquatique, dynamisé par les agrumes, les épices et un fond ambré.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Pomme, bergamote, cannelle</dd></div>
+                <div><dt>Cœur :</dt> <dd>Prune, cardamome, fleur d’oranger</dd></div>
+                <div><dt>Fond :</dt> <dd>Ambre gris, musc, bois flotté</dd></div>
+              </dl>
+            </details>
+            <div class="product-bottom"><span class="price">CHF 49.90</span><button class="add-button" type="button" data-product="Rasasi Hawas for Him">Ajouter au panier</button></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/attar-1.jpg" alt="Photo d’ambiance d’un flacon d’attar aux reflets dorés" loading="lazy">
+            <span class="product-tag">Parfum lumineux</span>
+          </div>
+          <div class="product-info">
+            <p class="product-family">Al Haramain · Eau de parfum · 60 ml</p>
+            <h3>Amber Oud Gold Edition</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Un parfum fruité et solaire, mêlant fraîcheur, douceur vanillée et chaleur ambrée.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Bergamote, notes vertes</dd></div>
+                <div><dt>Cœur :</dt> <dd>Melon, ananas</dd></div>
+                <div><dt>Fond :</dt> <dd>Vanille, ambre, musc</dd></div>
+              </dl>
+            </details>
+            <div class="product-bottom"><span class="price">CHF 59.90</span><button class="add-button" type="button" data-product="Al Haramain Amber Oud Gold Edition">Ajouter au panier</button></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/attar-5.jpg" alt="Photo d’ambiance d’un flacon ouvragé de parfum oriental" loading="lazy">
+            <span class="product-tag">Oud gourmand</span>
+          </div>
+          <div class="product-info">
+            <p class="product-family">Lattafa · Eau de parfum · 100 ml</p>
+            <h3>Ameer Al Oudh Intense Oud</h3>
+            <details class="product-details">
+              <summary>Découvrir le parfum</summary>
+              <p class="product-description">Un accord boisé et fumé où le oud s’unit à des notes douces, ambrées et vanillées.</p>
+              <h4 class="product-notes-title">Repères olfactifs</h4>
+              <dl class="product-notes">
+                <div><dt>Tête :</dt> <dd>Oud, notes boisées</dd></div>
+                <div><dt>Cœur :</dt> <dd>Sucre, vanille</dd></div>
+                <div><dt>Fond :</dt> <dd>Ambre, bois, musc</dd></div>
+              </dl>
+            </details>
+            <div class="product-bottom"><span class="price">CHF 29.90</span><button class="add-button" type="button" data-product="Lattafa Ameer Al Oudh Intense Oud">Ajouter au panier</button></div>
           </div>
         </article>
       </div>
     </section>
 
     <section class="story" id="histoire" aria-labelledby="story-title">
-      <div class="story-photo" role="img" aria-label="Lumière dorée évoquant un voyage en Orient"></div>
+      <div class="story-photo" role="img" aria-label="Étal de flacons de parfums orientaux à Hyderabad"></div>
       <div class="story-copy">
         <p class="eyebrow">La beauté du partage</p>
         <h2 id="story-title">Le luxe n’a pas besoin d’être inaccessible.</h2>
@@ -754,6 +843,18 @@
       <a href="#collection">Découvrir les parfums</a>
     </nav>
   </footer>
+  <div class="image-credits">
+    Photos d’ambiance non contractuelles :
+    <a href="https://commons.wikimedia.org/wiki/File:Attar(1).jpg">Attar (1)</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Attar(2).jpg">Attar (2)</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Attar(3).jpg">Attar (3)</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Attar(4).jpg">Attar (4)</a> et
+    <a href="https://commons.wikimedia.org/wiki/File:Attar(5).jpg">Attar (5)</a> par
+    <a href="https://commons.wikimedia.org/wiki/User:চিত্ৰকথক">চিত্ৰকথক</a>,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ;
+    <a href="https://commons.wikimedia.org/wiki/File:Perfume_bottles_displayed_at_a_shop_near_Charminar_in_Hyderabad,_India.jpg">Boutique de parfums à Hyderabad</a>
+    par Dev Jadiya, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  </div>
   <div class="toast" role="status" aria-live="polite"></div>
   <script>
     const cartCount = document.querySelector(".cart-count");
