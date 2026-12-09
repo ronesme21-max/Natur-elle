@@ -466,6 +466,66 @@
     .dialog-copy .product-notes { gap: 7px; font-size: .77rem; }
     .dialog-purchase { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
     .dialog-purchase .price { font-size: 1.1rem; }
+    .cart-dialog {
+      width: min(620px, calc(100% - 28px));
+      max-width: none;
+      max-height: min(90vh, 850px);
+      padding: 32px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, .35);
+    }
+    .cart-dialog::backdrop { background: rgba(25, 19, 17, .72); backdrop-filter: blur(4px); }
+    .cart-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .cart-heading h2 { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 400; }
+    .cart-close {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .cart-items { display: grid; gap: 14px; max-height: 36vh; overflow-y: auto; margin: 22px 0; }
+    .cart-empty { margin: 22px 0; padding: 24px; color: var(--muted); background: #f3eee5; text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+    .cart-item img { display: block; width: 68px; height: 76px; object-fit: cover; background: #ece5da; }
+    .cart-item h3 { margin: 0 0 5px; font-family: var(--serif); font-size: 1rem; font-weight: 500; }
+    .cart-item .price { font-size: .78rem; }
+    .cart-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .cart-controls button {
+      min-width: 28px;
+      min-height: 28px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+    .cart-controls .cart-remove { width: auto; padding: 0 7px; color: #694b2e; font-size: .68rem; }
+    .cart-subtotal { display: flex; justify-content: space-between; padding: 17px 0; border-top: 1px solid var(--line); font-size: .9rem; font-weight: 700; }
+    .payment-title { margin: 20px 0 10px; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+    .payment-options { display: grid; gap: 8px; }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: .78rem;
+    }
+    .payment-option:has(input:checked) { border-color: var(--gold); background: #f7f1e7; }
+    .payment-option input { accent-color: var(--plum); }
+    .payment-notice { margin: 12px 0; color: var(--muted); font-size: .68rem; line-height: 1.5; }
+    .cart-submit { width: 100%; }
+    .cart-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .payment-status { min-height: 1.3em; margin: 10px 0 0; color: #694b2e; font-size: .75rem; }
     .story {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -621,6 +681,10 @@
       .dialog-content { grid-template-columns: 1fr; }
       .dialog-image, .dialog-image img { min-height: 280px; max-height: 38vh; }
       .dialog-copy { padding: 28px 24px 32px; }
+      .cart-dialog { padding: 24px 18px; }
+      .cart-item { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; }
+      .cart-item img { width: 56px; height: 64px; }
+      .cart-controls { gap: 5px; }
       .collection-subsection + .collection-subsection { margin-top: 56px; }
       .story { grid-template-columns: 1fr; }
       .story-photo { min-height: 275px; }
@@ -764,6 +828,26 @@
     <button class="dialog-close" type="button" aria-label="Fermer la fiche">×</button>
     <div class="dialog-content"></div>
   </dialog>
+  <dialog class="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-heading">
+      <h2 id="cart-title">Votre panier</h2>
+      <button class="cart-close" type="button" aria-label="Fermer le panier">×</button>
+    </div>
+    <div class="cart-items" aria-live="polite"></div>
+    <div class="cart-subtotal"><span>Sous-total</span><span class="cart-total">0,00 CHF</span></div>
+    <form class="checkout-form">
+      <h3 class="payment-title">Mode de paiement</h3>
+      <div class="payment-options">
+        <label class="payment-option"><input type="radio" name="payment" value="Carte bancaire" checked> Carte bancaire (Visa, Mastercard)</label>
+        <label class="payment-option"><input type="radio" name="payment" value="TWINT"> TWINT</label>
+        <label class="payment-option"><input type="radio" name="payment" value="PayPal"> PayPal</label>
+        <label class="payment-option"><input type="radio" name="payment" value="Virement bancaire"> Virement bancaire</label>
+      </div>
+      <p class="payment-notice">Le choix du mode de paiement est indicatif : le paiement en ligne n’est pas encore connecté et aucun débit ne sera effectué.</p>
+      <button class="button cart-submit" type="submit" disabled>Continuer</button>
+      <p class="payment-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
   <script>
     const packshotColors = ["#80513f", "#9d6d43", "#59474d", "#8d4543", "#54645d", "#6a5945", "#a47d4c"];
     const product = (name, family, description, head, heart, base, sillage, projection, price, tag = "À découvrir") => ({
@@ -868,7 +952,7 @@
           <p class="product-family">${escapeHTML(item.family)}</p>
           <h3><button class="product-title-button" type="button" data-open-product="${id}">${name}</button></h3>
           <div class="product-bottom"><span class="price">${formatPrice(item.price)}</span>
-            <button class="add-button" type="button" data-product="${name}">Ajouter au panier</button>
+            <button class="add-button" type="button" data-product="${id}">Ajouter au panier</button>
           </div>
         </div>
       </article>`;
@@ -880,10 +964,15 @@
 
     const cartCount = document.querySelector(".cart-count");
     const cartButton = document.querySelector(".cart-button");
+    const cartDialog = document.querySelector(".cart-dialog");
+    const cartItems = document.querySelector(".cart-items");
+    const cartTotal = document.querySelector(".cart-total");
+    const cartSubmit = document.querySelector(".cart-submit");
+    const paymentStatus = document.querySelector(".payment-status");
     const toast = document.querySelector(".toast");
     const productDialog = document.querySelector(".product-dialog");
     const dialogContent = document.querySelector(".dialog-content");
-    let itemCount = 0;
+    const cart = new Map();
     let toastTimer;
 
     const showToast = (message) => {
@@ -892,22 +981,55 @@
       window.clearTimeout(toastTimer);
       toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
     };
-    const addToCart = (name) => {
-      itemCount += 1;
-      cartCount.textContent = itemCount;
-      cartButton.setAttribute("aria-label", `Panier, ${itemCount} article${itemCount > 1 ? "s" : ""}`);
-      showToast(`${name} ajouté au panier`);
-    };
-    const findProduct = (id) => {
+    const getProduct = (id) => {
       const [type, indexValue] = id.split("-");
       const index = Number(indexValue);
-      return type === "oil" ? oils[index] : perfumes[index];
+      const item = type === "oil" ? oils[index] : type === "perfume" ? perfumes[index] : null;
+      return item ? { item, type, index } : null;
+    };
+    const renderCart = () => {
+      const itemCount = [...cart.values()].reduce((total, quantity) => total + quantity, 0);
+      const subtotal = [...cart.entries()].reduce((total, [id, quantity]) => {
+        const product = getProduct(id);
+        return total + (product ? product.item.price * quantity : 0);
+      }, 0);
+      cartCount.textContent = itemCount;
+      cartButton.setAttribute("aria-label", `Panier, ${itemCount} article${itemCount > 1 ? "s" : ""}`);
+      cartTotal.textContent = formatPrice(subtotal);
+      cartSubmit.disabled = itemCount === 0;
+      cartItems.innerHTML = itemCount === 0
+        ? `<p class="cart-empty">Votre panier est vide. Découvrez notre collection pour trouver votre prochain parfum.</p>`
+        : [...cart.entries()].map(([id, quantity]) => {
+          const product = getProduct(id);
+          if (!product) return "";
+          const { item, type, index } = product;
+          const image = packshot(item, index, type);
+          return `<article class="cart-item">
+            <img src="${image}" alt="">
+            <div><h3>${escapeHTML(item.name)}</h3><span class="price">${formatPrice(item.price)}</span>
+              <div class="cart-controls" aria-label="Quantité de ${escapeHTML(item.name)}">
+                <button type="button" data-cart-action="decrease" data-cart-id="${id}" aria-label="Retirer une unité de ${escapeHTML(item.name)}">−</button>
+                <span>${quantity}</span>
+                <button type="button" data-cart-action="increase" data-cart-id="${id}" aria-label="Ajouter une unité de ${escapeHTML(item.name)}">+</button>
+                <button class="cart-remove" type="button" data-cart-action="remove" data-cart-id="${id}">Supprimer</button>
+              </div>
+            </div>
+            <strong>${formatPrice(item.price * quantity)}</strong>
+          </article>`;
+        }).join("");
+    };
+    const addToCart = (id) => {
+      const product = getProduct(id);
+      if (!product) return;
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
+      showToast(`${product.item.name} ajouté au panier`);
     };
     const openProduct = (id) => {
-      const item = findProduct(id);
-      if (!item) return;
-      const type = id.startsWith("oil-") ? "oil" : "perfume";
-      const image = packshot(item, Number(id.split("-")[1]), type);
+      const product = getProduct(id);
+      if (!product) return;
+      const { item, type, index } = product;
+      const image = packshot(item, index, type);
       dialogContent.innerHTML = `<div class="dialog-image"><img src="${image}" alt="Packshot du parfum ${escapeHTML(item.name)}"></div>
         <div class="dialog-copy">
           <p class="eyebrow">${escapeHTML(item.family)}</p>
@@ -924,12 +1046,43 @@
             <div><dt>Projection</dt><dd>${escapeHTML(item.projection)}</dd></div>
           </dl>
           <div class="dialog-purchase"><span class="price">${formatPrice(item.price)}</span>
-            <button class="button dialog-add" type="button" data-product="${escapeHTML(item.name)}">Ajouter au panier</button>
+            <button class="button dialog-add" type="button" data-product="${id}">Ajouter au panier</button>
           </div>
         </div>`;
       productDialog.showModal();
     };
 
+    cartButton.addEventListener("click", () => {
+      renderCart();
+      paymentStatus.textContent = "";
+      cartDialog.showModal();
+    });
+    document.querySelector(".cart-close").addEventListener("click", () => cartDialog.close());
+    cartDialog.addEventListener("click", (event) => {
+      if (event.target === cartDialog) cartDialog.close();
+    });
+    cartItems.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("[data-cart-action]");
+      if (!button) return;
+      const { cartAction, cartId } = button.dataset;
+      const quantity = cart.get(cartId);
+      if (!quantity) return;
+      if (cartAction === "increase") cart.set(cartId, quantity + 1);
+      if (cartAction === "decrease" && quantity > 1) cart.set(cartId, quantity - 1);
+      if ((cartAction === "decrease" && quantity === 1) || cartAction === "remove") cart.delete(cartId);
+      renderCart();
+    });
+    document.querySelector(".payment-options").addEventListener("change", () => {
+      paymentStatus.textContent = "";
+    });
+    document.querySelector(".checkout-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const selectedPayment = new FormData(event.currentTarget).get("payment");
+      if (cart.size === 0 || typeof selectedPayment !== "string") return;
+      paymentStatus.textContent = `${selectedPayment} sélectionné. Le paiement en ligne doit être configuré avant de pouvoir finaliser la commande.`;
+    });
     document.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
