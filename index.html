@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181411">
-  <meta name="description" content="Découvrez les 10 créations de parfums orientaux Natur-elle, leurs notes de tête, de cœur et de fond, et nos 10 huiles parfumées.">
+  <meta name="description" content="Découvrez 39 parfums orientaux, 10 créations exclusives Natur-elle et 10 huiles parfumées, avec leurs notes et leurs sillages.">
   <title>Natur-elle — L’élégance orientale, naturellement</title>
   <style>
     :root {
@@ -761,7 +761,7 @@
   </style>
 </head>
 <body>
-  <div class="announcement">10 CRÉATIONS NATUR-ELLE · 10 HUILES <span>·</span> PRIX EN CHF · UN VOYAGE OLFACTIF POUR TOUS</div>
+  <div class="announcement">49 PARFUMS · 10 HUILES <span>·</span> PRIX EN CHF · UN VOYAGE OLFACTIF POUR TOUS</div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Natur-elle, accueil">
       <span class="brand-name">natur-elle</span>
@@ -814,12 +814,12 @@
           <p class="eyebrow">Nos trésors parfumés</p>
           <h2 id="collection-title">L’Orient à fleur de peau</h2>
         </div>
-        <p class="eyebrow">20 trésors · Prix en CHF</p>
+        <p class="eyebrow">59 trésors · Prix en CHF</p>
       </div>
       <section class="collection-subsection" id="parfums" aria-labelledby="perfumes-title">
         <div class="collection-subheading">
-          <p class="eyebrow">Dix créations exclusives de parfumerie de niche, imaginées par Natur-elle</p>
-          <h3 id="perfumes-title">Dix prénoms, dix caractères</h3>
+          <p class="eyebrow">39 parfums orientaux et 10 créations exclusives de parfumerie de niche, imaginées par Natur-elle</p>
+          <h3 id="perfumes-title">49 parfums de caractère</h3>
         </div>
         <div class="products" id="perfumes-grid"></div>
       </section>
@@ -945,7 +945,48 @@
     const product = (name, family, description, head, heart, base, sillage, projection, price, tag = "À découvrir") => ({
       name, family, description, notes: [head, heart, base], sillage, projection, price, tag
     });
-    const perfumes = [
+    const classicPerfumes = [
+      product("Khamrah", "Gourmand · Épicé · Ambré", "Une gourmandise opulente, comme un dessert aux épices partagé à la lueur des lanternes.", "Cannelle, noix de muscade, bergamote", "Dattes, praline, tubéreuse", "Vanille, fève tonka, benjoin", "Très généreux", "Forte, enveloppante", 49, "Best-seller"),
+      product("Khamrah Qahwa", "Café · Gourmand · Ambré", "Le café corsé rencontre les épices et la douceur d’un accord vanillé : une fin de soirée en flacon.", "Gingembre, cannelle, cardamome", "Café, praline, fruits confits", "Vanille, benjoin, musc", "Très généreux", "Forte", 52, "Coup de cœur"),
+      product("Yara", "Floral · Fruité · Vanillé", "Une caresse fruitée et crémeuse, lumineuse comme un matin d’été sous les orangers.", "Mandarine, héliotrope", "Orchidée, fruits tropicaux", "Vanille, musc, bois de santal", "Doux à modéré", "Modérée, proche de la peau", 38, "Favori"),
+      product("Asad", "Épicé · Boisé · Ambré", "Un départ épicé, une présence assurée et un fond profond : l’élégance qui ne demande pas la permission.", "Poivre noir, ananas, tabac", "Café, patchouli, iris", "Ambre, vanille, bois secs", "Intense", "Forte", 39, "Sillage intense"),
+      product("Asad Zanzibar", "Marin · Épicé · Boisé", "Un souffle salin et solaire, relevé de poivre noir puis réchauffé par des bois ambrés.", "Poivre noir, lavande, sel marin", "Eau de coco, iris", "Vanille, encens, ambre", "Modéré", "Modérée", 42),
+      product("Bade'e Al Oud Oud for Glory", "Oud · Épicé · Boisé", "L’oud s’habille d’épices et d’ambre pour une signature majestueuse, taillée pour les grandes occasions.", "Safran, noix de muscade", "Oud, patchouli", "Musc, ambre, bois précieux", "Très intense", "Très forte", 47, "Iconique"),
+      product("Bade'e Al Oud Honor & Glory", "Gourmand · Fruité · Ambré", "Un accord ananas crémeux et épices dorées : solaire, audacieux, délicieusement inattendu.", "Ananas, crème brûlée", "Cannelle, curcuma, poivre noir", "Vanille, bois de cachemire", "Généreux", "Forte", 48, "Coup de cœur"),
+      product("Bade'e Al Oud Amethyst", "Rose · Oud · Ambré", "La rose veloutée enlace un oud sombre dans un sillage précieux, mystérieux et résolument oriental.", "Bergamote, poivre rose", "Rose turque, jasmin", "Oud, ambre, vanille", "Intense", "Forte", 49),
+      product("Nebras", "Vanillé · Fruité · Gourmand", "Fruits rouges givrés, cacao et vanille composent une douceur nocturne, tendre mais inoubliable.", "Baies rouges, mandarine", "Cacao, rose, vanille", "Sucre, musc, ambre", "Généreux", "Modérée à forte", 46, "Favori"),
+      product("Ana Abiyedh Rouge", "Ambré · Fruité · Musqué", "Un éclat fruité et ambré qui laisse derrière lui une empreinte lumineuse et sophistiquée.", "Poire, kumquat", "Jasmin, caramel", "Ambre, musc, bois", "Modéré", "Modérée", 34),
+      product("Fakhar Black", "Aromatique · Boisé · Ambré", "Frais et affirmé à l’ouverture, il révèle un cœur aromatique et un fond boisé plein d’assurance.", "Pomme, bergamote, gingembre", "Sauge, lavande, baies de genièvre", "Ambre, fève tonka, cèdre", "Généreux", "Forte", 39, "Best-seller"),
+      product("Fakhar Rose", "Floral · Fruité · Musqué", "Une envolée de fleurs blanches et de fruits juteux, posée sur un musc tendre et élégant.", "Fruits rouges, grenade", "Jasmin, tubéreuse, rose", "Vanille, musc, santal", "Modéré", "Modérée", 39),
+      product("Raghba", "Vanillé · Encens · Ambré", "Une vanille fumée et résineuse, enveloppée de sucre et de bois : le réconfort avec du caractère.", "Sucre, oud", "Vanille, encens", "Ambre, musc, bois de santal", "Généreux", "Modérée à forte", 32, "Classique"),
+      product("Oud Mood", "Oud · Floral · Ambré", "Rose, safran et oud s’entrelacent dans une composition chaleureuse au charme des palais orientaux.", "Safran, rose", "Oud, caramel, fleurs", "Ambre, résines, musc", "Intense", "Forte", 34),
+      product("Ameer Al Oudh Intense Oud", "Boisé · Fumé · Vanillé", "Un oud fumé s’adoucit en une vanille boisée, comme un feu de bois après la nuit tombée.", "Bois fumés, oud", "Sucre, labdanum", "Vanille, ambre, oud", "Très généreux", "Forte", 36, "Sillage intense"),
+      product("Ajwad", "Fruité · Floral · Boisé", "Des fruits veloutés rencontrent une rose délicate et un fond boisé, sensuel sans en faire trop.", "Fruits rouges, litchi", "Rose, jasmin", "Musc, ambre, cèdre", "Modéré", "Modérée", 37),
+      product("Mayar", "Fruité · Floral · Musqué", "Une fraîcheur de litchi et de framboise s’épanouit en bouquet floral, puis se love dans le musc.", "Litchi, framboise, feuilles de violette", "Pivoine, rose blanche, jasmin", "Musc, vanille", "Doux à modéré", "Modérée", 39),
+      product("Hayaati", "Fruité · Aromatique · Boisé", "Croquant et énergique au départ, il gagne en profondeur avec des bois ambrés et une touche de musc.", "Pomme, bergamote", "Cannelle, notes aromatiques", "Musc, ambre, bois", "Généreux", "Modérée à forte", 35),
+      product("Qaed Al Fursan", "Fruité · Boisé · Ambré", "L’ananas juteux ouvre la danse, vite rejoint par des bois sombres et un accord ambré racé.", "Ananas, safran", "Jasmin, sapin", "Oud, ambre, cèdre", "Intense", "Forte", 34, "Best-seller"),
+      product("Velvet Oud", "Cuir · Oud · Boisé", "Un cuir souple et un oud profond, polis par les épices : une allure magnétique du matin au soir.", "Cardamome, poivre", "Cuir, oud", "Ambre, bois secs, musc", "Intense", "Forte", 33),
+      product("Sheikh Al Shuyukh Luxe Edition", "Épicé · Boisé · Ambré", "Le safran et la rose donnent le ton, avant une base boisée qui signe une élégance intemporelle.", "Safran, rose", "Caramel, ambre", "Oud, bois de cèdre, vanille", "Généreux", "Forte", 36),
+      product("Ra'ed Luxe", "Épicé · Aromatique · Boisé", "Une fraîcheur aromatique relevée d’épices et de bois : le raffinement oriental en version moderne.", "Agrumes, cardamome", "Lavande, cannelle", "Ambre, cuir, bois", "Généreux", "Modérée à forte", 37),
+      product("Eclaire", "Caramel · Lacté · Vanillé", "Un nuage de caramel fondant et de lait vanillé, gourmand juste comme il faut et terriblement réconfortant.", "Caramel, lait", "Sucre, miel blanc", "Vanille, praliné, musc", "Généreux", "Modérée à forte", 49, "Gourmand"),
+      product("Liam Grey", "Thé · Épicé · Boisé", "Un thé noir fumé, des épices douces et un bois crémeux : une élégance feutrée à fleur de peau.", "Cardamome, figue", "Thé noir, iris", "Vanille, bois de santal, tonka", "Modéré", "Modérée", 44),
+      product("Ishq Al Shuyukh Gold", "Gourmand · Cuir · Ambré", "Un cuir souple habillé de caramel et d’épices, pour une sensualité dorée et assumée.", "Safran, caramel", "Cuir, daim", "Ambre, vanille, bois", "Intense", "Forte", 43),
+      product("Yara Tous", "Tropical · Floral · Vanillé", "Mangue solaire, fleurs blanches et vanille : une escapade tropicale qui prolonge l’été.", "Mangue, noix de coco, fruit de la passion", "Jasmin, héliotrope, fleur d’oranger", "Vanille, musc, bois", "Généreux", "Modérée", 40),
+      product("Opulent Musk", "Musc · Floral · Poudré", "Un musc propre et soyeux, relevé d’un bouquet blanc : l’élégance discrète qui accompagne tout.", "Safran, agrumes", "Jasmin, musc blanc", "Ambre, bois doux", "Doux", "Intime, proche de la peau", 31),
+      product("Oud Najdia", "Frais · Aromatique · Boisé", "Une fraîcheur vive s’unit à des épices et à l’oud pour un parfum énergique au fond chaleureux.", "Citron, bergamote, menthe", "Cardamome, cannelle", "Oud, ambre, musc", "Généreux", "Forte", 35),
+      product("Bade'e Al Oud Sublime", "Fruité · Floral · Gourmand", "Pomme rouge croquante et fleurs délicates s’épanouissent sur une base vanillée, douce et addictive.", "Pomme, litchi", "Jasmin, rose", "Mousse, vanille, musc", "Généreux", "Modérée à forte", 48),
+      product("Shaghaf Oud", "Oud · Gourmand · Ambré", "Une rose généreuse plongée dans l’oud et la praline, pour une signature opulente qui dure.", "Safran", "Rose, oud", "Praline, vanille, bois", "Très intense", "Très forte", 58, "Icône"),
+      product("Shaghaf Oud Azraq", "Miel · Oud · Épicé", "Le miel doré rencontre l’oud et les épices dans un sillage riche, chaleureux et profondément séduisant.", "Miel, oud", "Cannelle, ambre", "Vanille, cuir, bois", "Très intense", "Très forte", 62),
+      product("Casablanca", "Fruité · Gourmand · Boisé", "Une pomme juteuse, une prune veloutée et une vanille ambrée composent une gourmandise de soirée.", "Raisin, pomme", "Patchouli, prune", "Caramel, ambre, bois", "Généreux", "Forte", 49),
+      product("Afnan 9PM", "Fruité · Épicé · Vanillé", "Pomme croquante et épices douces ouvrent sur une vanille ambrée taillée pour les nuits qui s’étirent.", "Pomme, cannelle, bergamote", "Fleur d’oranger, lavande", "Vanille, fève tonka, ambre", "Généreux", "Forte", 48, "Best-seller"),
+      product("Afnan Turathi Blue", "Agrumes · Ambré · Boisé", "Des agrumes éclatants plongent dans un cœur ambré, puis laissent une trace boisée et contemporaine.", "Mandarine, agrumes", "Ambre, épices", "Bois, musc, patchouli", "Généreux", "Forte", 52),
+      product("Afnan Supremacy Not Only Intense", "Fruité · Boisé · Chypré", "Un départ fruité intense, un cœur aromatique et un fond boisé sophistiqué : présence garantie.", "Ananas, bergamote, pomme", "Bouleau, poivre, lavande", "Musc, ambre, mousse", "Très intense", "Très forte", 59),
+      product("Armaf Club de Nuit Intense Man", "Agrumes · Fumé · Boisé", "Les agrumes fusent, les bois fumés prennent le relais : un classique affirmé au sillage reconnaissable.", "Citron, ananas, bergamote", "Bouleau, jasmin, rose", "Musc, ambre, patchouli", "Intense", "Forte", 46, "Classique"),
+      product("Armaf Club de Nuit Woman", "Agrumes · Floral · Boisé", "Une ouverture pétillante rejoint un bouquet floral élégant, soutenu par un fond boisé sensuel.", "Orange, pamplemousse, pêche", "Rose, jasmin, géranium", "Patchouli, musc, vanille", "Généreux", "Modérée à forte", 43),
+      product("Armaf Odyssey Homme", "Vanillé · Épicé · Ambré", "La vanille crémeuse et les épices dessinent un sillage enveloppant, moderne et résolument nocturne.", "Poivre, ambre", "Iris, épices", "Vanille, cuir, bois", "Intense", "Forte", 45),
+      product("Orientica Amber Rouge", "Safran · Ambre · Floral", "Safran lumineux, jasmin délicat et ambre sensuel : un accord précieux qui capte tous les regards.", "Safran, jasmin", "Ambre gris, bois ambrés", "Mousse, résines, musc", "Très généreux", "Très forte", 69, "Signature")
+    ];
+    const naturEllePerfumes = [
       product("Fatima", "Floral · Ambré · Musqué", "Un accueil chaleureux en notes de rose et de fleur d’oranger, enveloppé d’un fond ambré doux.", "Bergamote, poire, fleur d’oranger", "Rose, jasmin, datte", "Ambre, vanille, musc blanc", "Généreux", "Modérée à forte", 49, "Création Natur-elle"),
       product("Khadija", "Boisé · Épicé · Ambré", "Une élégance posée où le safran et l’encens rencontrent des bois profonds et une vanille tendre.", "Safran, cardamome, poivre rose", "Encens, rose, cèdre", "Oud, ambre, vanille", "Intense", "Forte", 54, "Création Natur-elle"),
       product("Alia", "Fruité · Floral · Lumineux", "Un éclat de bergamote et de fruits juteux s’épanouit en bouquet clair, puis se dépose sur un musc soyeux.", "Bergamote, litchi, mandarine", "Pivoine, jasmin, fleur d’oranger", "Musc blanc, bois de santal, vanille", "Modéré", "Modérée", 46, "Création Natur-elle"),
@@ -957,6 +998,7 @@
       product("Amina", "Vanillé · Floral · Crémeux", "Un parfum doux et réconfortant où la vanille crémeuse enlace un bouquet blanc et un santal velouté.", "Poire, héliotrope, néroli", "Fleur d’oranger, jasmin, amande", "Vanille, santal, musc", "Généreux", "Modérée", 49, "Création Natur-elle"),
       product("Soraya", "Oud · Rose · Résineux", "La rose sombre et l’oud dessinent une présence mystérieuse, adoucie par le benjoin et les bois précieux.", "Safran, prune, bergamote", "Rose, oud, encens", "Benjoin, patchouli, ambre", "Très intense", "Forte", 58, "Création Natur-elle")
     ];
+    const perfumes = [...classicPerfumes, ...naturEllePerfumes];
     const oils = [
       product("Musc Tahara", "Musc blanc · Poudré", "Un musc propre et cotonneux, délicatement poudré : quelques gouttes suffisent pour un voile intime.", "Aldéhydes doux", "Fleur blanche, coton", "Musc blanc, vanille", "Intime", "Proche de la peau", 18, "Concentré · 6 ml"),
       product("Oud Royal", "Oud · Boisé · Ambré", "Un oud profond et résineux, relevé d’épices chaudes : une goutte, et l’Orient s’invite.", "Safran, poivre", "Oud, rose sombre", "Ambre, bois fumés", "Intense", "Modérée, longue tenue", 24, "Concentré · 6 ml"),
