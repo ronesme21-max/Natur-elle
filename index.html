@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181411">
-  <meta name="description" content="Découvrez Natur-elle : des parfums orientaux de caractère, inspirés du luxe et proposés à prix doux.">
+  <meta name="description" content="Découvrez 39 parfums orientaux et 10 huiles parfumées Natur-elle : notes, sillages, projections et prix en francs suisses.">
   <title>Natur-elle — L’élégance orientale, naturellement</title>
   <style>
     :root {
@@ -293,12 +293,29 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 22px;
     }
+    .collection-subsection + .collection-subsection { margin-top: 76px; }
+    .collection-subheading { margin: 0 0 25px; }
+    .collection-subheading h3 {
+      margin: 9px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 400;
+    }
     .product-card { min-width: 0; }
     .product-image {
       position: relative;
       height: clamp(220px, 28vw, 365px);
       overflow: hidden;
       background: #ece5da;
+    }
+    .product-open {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
     }
     .product-image img {
       width: 100%;
@@ -307,6 +324,11 @@
       transition: transform .5s ease;
     }
     .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-image .packshot {
+      object-fit: cover;
+      background: #eee7dc;
+    }
+    .product-image .product-tag { pointer-events: none; }
     .product-tag {
       position: absolute;
       top: 13px;
@@ -326,11 +348,22 @@
       letter-spacing: .11em;
       text-transform: uppercase;
     }
-    .product-info h3 {
-      margin: 0;
+    .product-title-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
       font-family: var(--serif);
       font-size: 1.23rem;
       font-weight: 500;
+      text-align: left;
+    }
+    .product-title-button:hover { color: #80613d; }
+    .product-info h3 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
     }
     .product-details {
       margin-top: 12px;
@@ -393,6 +426,46 @@
       transition: color .2s ease, background .2s ease, border-color .2s ease;
     }
     .add-button:hover { border-color: var(--plum); color: white; background: var(--plum); }
+    .product-dialog {
+      width: min(880px, calc(100% - 32px));
+      max-width: none;
+      max-height: min(90vh, 900px);
+      padding: 0;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, .35);
+    }
+    .product-dialog::backdrop { background: rgba(25, 19, 17, .72); backdrop-filter: blur(4px); }
+    .dialog-close {
+      position: absolute;
+      z-index: 1;
+      top: 13px;
+      right: 13px;
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(255, 252, 246, .94);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .dialog-content { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
+    .dialog-image { min-height: 480px; background: #ece5da; }
+    .dialog-image img { display: block; width: 100%; height: 100%; min-height: 480px; object-fit: cover; }
+    .dialog-copy { align-self: center; padding: 50px clamp(25px, 5vw, 56px); }
+    .dialog-copy h2 { margin: 10px 0 14px; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.05; }
+    .dialog-copy .product-description { font-size: .85rem; }
+    .dialog-performance { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+    .dialog-performance div { padding: 12px; background: #f3eee5; }
+    .dialog-performance dt { color: var(--muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+    .dialog-performance dd { margin: 5px 0 0; font-size: .78rem; font-weight: 700; }
+    .dialog-copy .product-notes { gap: 7px; font-size: .77rem; }
+    .dialog-purchase { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .dialog-purchase .price { font-size: 1.1rem; }
     .story {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -542,8 +615,13 @@
       .products { gap: 28px 13px; }
       .product-image { height: 54vw; }
       .product-info h3 { font-size: 1.08rem; }
+      .product-title-button { font-size: 1.08rem; }
       .product-bottom { align-items: flex-start; flex-direction: column; }
       .add-button { width: 100%; }
+      .dialog-content { grid-template-columns: 1fr; }
+      .dialog-image, .dialog-image img { min-height: 280px; max-height: 38vh; }
+      .dialog-copy { padding: 28px 24px 32px; }
+      .collection-subsection + .collection-subsection { margin-top: 56px; }
       .story { grid-template-columns: 1fr; }
       .story-photo { min-height: 275px; }
       .story-copy { padding: 46px 25px 54px; }
@@ -562,14 +640,15 @@
   </style>
 </head>
 <body>
-  <div class="announcement">PARFUMS D’ORIENT À PRIX DOUX <span>·</span> UN VOYAGE OLFACTIF POUR TOUS</div>
+  <div class="announcement">39 PARFUMS · 10 HUILES <span>·</span> PRIX EN CHF · UN VOYAGE OLFACTIF POUR TOUS</div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Natur-elle, accueil">
       <span class="brand-name">natur-elle</span>
       <span class="brand-note">parfums d’Orient</span>
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#collection">La collection</a>
+      <a href="#parfums">Les parfums</a>
+      <a href="#huiles">Les huiles</a>
       <a href="#histoire">Notre univers</a>
       <a href="#horaires">Nous trouver</a>
     </nav>
@@ -611,100 +690,25 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Nos trésors parfumés</p>
-          <h2 id="collection-title">La collection</h2>
+          <h2 id="collection-title">L’Orient à fleur de peau</h2>
         </div>
-        <p class="eyebrow">Des essences à prix doux</p>
+        <p class="eyebrow">49 trésors · Prix en CHF</p>
       </div>
-      <div class="products">
-        <article class="product-card">
-          <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80" alt="Flacon précieux de parfum Oud velours" loading="lazy">
-            <span class="product-tag">Best-seller</span>
-          </div>
-          <div class="product-info">
-            <p class="product-family">Boisé · Ambré · Mixte</p>
-            <h3>Oud velours</h3>
-            <details class="product-details">
-              <summary>Découvrir le parfum</summary>
-              <p class="product-description">Le caractère profond du oud s’adoucit au contact de l’ambre et des bois précieux, pour un sillage enveloppant et élégant.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
-              <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Bergamote, poivre rose</dd></div>
-                <div><dt>Cœur :</dt> <dd>Rose, safran</dd></div>
-                <div><dt>Fond :</dt> <dd>Oud, ambre, patchouli</dd></div>
-              </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
-            </details>
-            <div class="product-bottom"><span class="price">29,90 €</span><button class="add-button" type="button" data-product="Oud velours">Ajouter au panier</button></div>
-          </div>
-        </article>
-        <article class="product-card">
-          <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80" alt="Flacon de parfum Rose de Damas" loading="lazy">
-            <span class="product-tag">Édition douce</span>
-          </div>
-          <div class="product-info">
-            <p class="product-family">Floral · Rosé · Féminin</p>
-            <h3>Rose de Damas</h3>
-            <details class="product-details">
-              <summary>Découvrir le parfum</summary>
-              <p class="product-description">Une rose lumineuse et délicate, réveillée par des accents fruités puis enveloppée de muscs doux.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
-              <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Litchi, bergamote</dd></div>
-                <div><dt>Cœur :</dt> <dd>Rose de Damas, pivoine</dd></div>
-                <div><dt>Fond :</dt> <dd>Musc blanc, cèdre</dd></div>
-              </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
-            </details>
-            <div class="product-bottom"><span class="price">24,90 €</span><button class="add-button" type="button" data-product="Rose de Damas">Ajouter au panier</button></div>
-          </div>
-        </article>
-        <article class="product-card">
-          <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=80" alt="Flacon de parfum Ambre solaire" loading="lazy">
-            <span class="product-tag">Coup de cœur</span>
-          </div>
-          <div class="product-info">
-            <p class="product-family">Vanillé · Ambré · Mixte</p>
-            <h3>Ambre solaire</h3>
-            <details class="product-details">
-              <summary>Découvrir le parfum</summary>
-              <p class="product-description">Une fragrance solaire où la douceur de la vanille se mêle à l’éclat des agrumes et à la chaleur d’un fond ambré.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
-              <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Mandarine, bergamote</dd></div>
-                <div><dt>Cœur :</dt> <dd>Jasmin, fleur d’oranger</dd></div>
-                <div><dt>Fond :</dt> <dd>Ambre, vanille, benjoin</dd></div>
-              </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
-            </details>
-            <div class="product-bottom"><span class="price">27,50 €</span><button class="add-button" type="button" data-product="Ambre solaire">Ajouter au panier</button></div>
-          </div>
-        </article>
-        <article class="product-card">
-          <div class="product-image">
-            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80" alt="Flacon de parfum Nuit de Santal" loading="lazy">
-            <span class="product-tag">Sillage intense</span>
-          </div>
-          <div class="product-info">
-            <p class="product-family">Épicé · Boisé · Mixte</p>
-            <h3>Nuit de Santal</h3>
-            <details class="product-details">
-              <summary>Découvrir le parfum</summary>
-              <p class="product-description">Le santal crémeux se laisse traverser par des épices chaudes et un souffle d’encens, pour un sillage profond et contrasté.</p>
-              <h4 class="product-notes-title">Notes olfactives suggérées</h4>
-              <dl class="product-notes">
-                <div><dt>Tête :</dt> <dd>Cardamome, poivre noir</dd></div>
-                <div><dt>Cœur :</dt> <dd>Santal, encens</dd></div>
-                <div><dt>Fond :</dt> <dd>Cèdre, fève tonka</dd></div>
-              </dl>
-              <p class="product-inci"><strong>Composition INCI :</strong> à renseigner d’après l’étiquette officielle.</p>
-            </details>
-            <div class="product-bottom"><span class="price">32,00 €</span><button class="add-button" type="button" data-product="Nuit de Santal">Ajouter au panier</button></div>
-          </div>
-        </article>
-      </div>
+      <section class="collection-subsection" id="parfums" aria-labelledby="perfumes-title">
+        <div class="collection-subheading">
+          <p class="eyebrow">Les incontournables de l’Orient</p>
+          <h3 id="perfumes-title">39 parfums de caractère</h3>
+        </div>
+        <div class="products" id="perfumes-grid"></div>
+      </section>
+      <section class="collection-subsection" id="huiles" aria-labelledby="oils-title">
+        <div class="collection-subheading">
+          <p class="eyebrow">Concentrés, précieux, nomades</p>
+          <h3 id="oils-title">10 huiles parfumées</h3>
+        </div>
+        <div class="products" id="oils-grid"></div>
+      </section>
+      <p class="product-inci">Packshots illustratifs. Notes et performances données à titre indicatif; elles peuvent varier selon les versions et la peau. Consultez l’emballage pour la composition officielle.</p>
     </section>
 
     <section class="story" id="histoire" aria-labelledby="story-title">
@@ -749,29 +753,197 @@
     </a>
     <span>© <span id="year"></span> Natur-elle · Le parfum, autrement.</span>
     <nav class="footer-links" aria-label="Liens de pied de page">
-      <a href="#collection">La collection</a>
+      <a href="#parfums">Les parfums</a>
+      <a href="#huiles">Les huiles</a>
       <a href="#horaires">Horaires</a>
-      <a href="#collection">Découvrir les parfums</a>
+      <a href="#collection">La collection</a>
     </nav>
   </footer>
   <div class="toast" role="status" aria-live="polite"></div>
+  <dialog class="product-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Fermer la fiche">×</button>
+    <div class="dialog-content"></div>
+  </dialog>
   <script>
+    const packshotColors = ["#80513f", "#9d6d43", "#59474d", "#8d4543", "#54645d", "#6a5945", "#a47d4c"];
+    const product = (name, family, description, head, heart, base, sillage, projection, price, tag = "À découvrir") => ({
+      name, family, description, notes: [head, heart, base], sillage, projection, price, tag
+    });
+    const perfumes = [
+      product("Khamrah", "Gourmand · Épicé · Ambré", "Une gourmandise opulente, comme un dessert aux épices partagé à la lueur des lanternes.", "Cannelle, noix de muscade, bergamote", "Dattes, praline, tubéreuse", "Vanille, fève tonka, benjoin", "Très généreux", "Forte, enveloppante", 49, "Best-seller"),
+      product("Khamrah Qahwa", "Café · Gourmand · Ambré", "Le café corsé rencontre les épices et la douceur d’un accord vanillé : une fin de soirée en flacon.", "Gingembre, cannelle, cardamome", "Café, praline, fruits confits", "Vanille, benjoin, musc", "Très généreux", "Forte", 52, "Coup de cœur"),
+      product("Yara", "Floral · Fruité · Vanillé", "Une caresse fruitée et crémeuse, lumineuse comme un matin d’été sous les orangers.", "Mandarine, héliotrope", "Orchidée, fruits tropicaux", "Vanille, musc, bois de santal", "Doux à modéré", "Modérée, proche de la peau", 38, "Favori"),
+      product("Asad", "Épicé · Boisé · Ambré", "Un départ épicé, une présence assurée et un fond profond : l’élégance qui ne demande pas la permission.", "Poivre noir, ananas, tabac", "Café, patchouli, iris", "Ambre, vanille, bois secs", "Intense", "Forte", 39, "Sillage intense"),
+      product("Asad Zanzibar", "Marin · Épicé · Boisé", "Un souffle salin et solaire, relevé de poivre noir puis réchauffé par des bois ambrés.", "Poivre noir, lavande, sel marin", "Eau de coco, iris", "Vanille, encens, ambre", "Modéré", "Modérée", 42),
+      product("Bade'e Al Oud Oud for Glory", "Oud · Épicé · Boisé", "L’oud s’habille d’épices et d’ambre pour une signature majestueuse, taillée pour les grandes occasions.", "Safran, noix de muscade", "Oud, patchouli", "Musc, ambre, bois précieux", "Très intense", "Très forte", 47, "Iconique"),
+      product("Bade'e Al Oud Honor & Glory", "Gourmand · Fruité · Ambré", "Un accord ananas crémeux et épices dorées : solaire, audacieux, délicieusement inattendu.", "Ananas, crème brûlée", "Cannelle, curcuma, poivre noir", "Vanille, bois de cachemire", "Généreux", "Forte", 48, "Coup de cœur"),
+      product("Bade'e Al Oud Amethyst", "Rose · Oud · Ambré", "La rose veloutée enlace un oud sombre dans un sillage précieux, mystérieux et résolument oriental.", "Bergamote, poivre rose", "Rose turque, jasmin", "Oud, ambre, vanille", "Intense", "Forte", 49),
+      product("Nebras", "Vanillé · Fruité · Gourmand", "Fruits rouges givrés, cacao et vanille composent une douceur nocturne, tendre mais inoubliable.", "Baies rouges, mandarine", "Cacao, rose, vanille", "Sucre, musc, ambre", "Généreux", "Modérée à forte", 46, "Favori"),
+      product("Ana Abiyedh Rouge", "Ambré · Fruité · Musqué", "Un éclat fruité et ambré qui laisse derrière lui une empreinte lumineuse et sophistiquée.", "Poire, kumquat", "Jasmin, caramel", "Ambre, musc, bois", "Modéré", "Modérée", 34),
+      product("Fakhar Black", "Aromatique · Boisé · Ambré", "Frais et affirmé à l’ouverture, il révèle un cœur aromatique et un fond boisé plein d’assurance.", "Pomme, bergamote, gingembre", "Sauge, lavande, baies de genièvre", "Ambre, fève tonka, cèdre", "Généreux", "Forte", 39, "Best-seller"),
+      product("Fakhar Rose", "Floral · Fruité · Musqué", "Une envolée de fleurs blanches et de fruits juteux, posée sur un musc tendre et élégant.", "Fruits rouges, grenade", "Jasmin, tubéreuse, rose", "Vanille, musc, santal", "Modéré", "Modérée", 39),
+      product("Raghba", "Vanillé · Encens · Ambré", "Une vanille fumée et résineuse, enveloppée de sucre et de bois : le réconfort avec du caractère.", "Sucre, oud", "Vanille, encens", "Ambre, musc, bois de santal", "Généreux", "Modérée à forte", 32, "Classique"),
+      product("Oud Mood", "Oud · Floral · Ambré", "Rose, safran et oud s’entrelacent dans une composition chaleureuse au charme des palais orientaux.", "Safran, rose", "Oud, caramel, fleurs", "Ambre, résines, musc", "Intense", "Forte", 34),
+      product("Ameer Al Oudh Intense Oud", "Boisé · Fumé · Vanillé", "Un oud fumé s’adoucit en une vanille boisée, comme un feu de bois après la nuit tombée.", "Bois fumés, oud", "Sucre, labdanum", "Vanille, ambre, oud", "Très généreux", "Forte", 36, "Sillage intense"),
+      product("Ajwad", "Fruité · Floral · Boisé", "Des fruits veloutés rencontrent une rose délicate et un fond boisé, sensuel sans en faire trop.", "Fruits rouges, litchi", "Rose, jasmin", "Musc, ambre, cèdre", "Modéré", "Modérée", 37),
+      product("Mayar", "Fruité · Floral · Musqué", "Une fraîcheur de litchi et de framboise s’épanouit en bouquet floral, puis se love dans le musc.", "Litchi, framboise, feuilles de violette", "Pivoine, rose blanche, jasmin", "Musc, vanille", "Doux à modéré", "Modérée", 39),
+      product("Hayaati", "Fruité · Aromatique · Boisé", "Croquant et énergique au départ, il gagne en profondeur avec des bois ambrés et une touche de musc.", "Pomme, bergamote", "Cannelle, notes aromatiques", "Musc, ambre, bois", "Généreux", "Modérée à forte", 35),
+      product("Qaed Al Fursan", "Fruité · Boisé · Ambré", "L’ananas juteux ouvre la danse, vite rejoint par des bois sombres et un accord ambré racé.", "Ananas, safran", "Jasmin, sapin", "Oud, ambre, cèdre", "Intense", "Forte", 34, "Best-seller"),
+      product("Velvet Oud", "Cuir · Oud · Boisé", "Un cuir souple et un oud profond, polis par les épices : une allure magnétique du matin au soir.", "Cardamome, poivre", "Cuir, oud", "Ambre, bois secs, musc", "Intense", "Forte", 33),
+      product("Sheikh Al Shuyukh Luxe Edition", "Épicé · Boisé · Ambré", "Le safran et la rose donnent le ton, avant une base boisée qui signe une élégance intemporelle.", "Safran, rose", "Caramel, ambre", "Oud, bois de cèdre, vanille", "Généreux", "Forte", 36),
+      product("Ra'ed Luxe", "Épicé · Aromatique · Boisé", "Une fraîcheur aromatique relevée d’épices et de bois : le raffinement oriental en version moderne.", "Agrumes, cardamome", "Lavande, cannelle", "Ambre, cuir, bois", "Généreux", "Modérée à forte", 37),
+      product("Eclaire", "Caramel · Lacté · Vanillé", "Un nuage de caramel fondant et de lait vanillé, gourmand juste comme il faut et terriblement réconfortant.", "Caramel, lait", "Sucre, miel blanc", "Vanille, praliné, musc", "Généreux", "Modérée à forte", 49, "Gourmand"),
+      product("Liam Grey", "Thé · Épicé · Boisé", "Un thé noir fumé, des épices douces et un bois crémeux : une élégance feutrée à fleur de peau.", "Cardamome, figue", "Thé noir, iris", "Vanille, bois de santal, tonka", "Modéré", "Modérée", 44),
+      product("Ishq Al Shuyukh Gold", "Gourmand · Cuir · Ambré", "Un cuir souple habillé de caramel et d’épices, pour une sensualité dorée et assumée.", "Safran, caramel", "Cuir, daim", "Ambre, vanille, bois", "Intense", "Forte", 43),
+      product("Yara Tous", "Tropical · Floral · Vanillé", "Mangue solaire, fleurs blanches et vanille : une escapade tropicale qui prolonge l’été.", "Mangue, noix de coco, fruit de la passion", "Jasmin, héliotrope, fleur d’oranger", "Vanille, musc, bois", "Généreux", "Modérée", 40),
+      product("Opulent Musk", "Musc · Floral · Poudré", "Un musc propre et soyeux, relevé d’un bouquet blanc : l’élégance discrète qui accompagne tout.", "Safran, agrumes", "Jasmin, musc blanc", "Ambre, bois doux", "Doux", "Intime, proche de la peau", 31),
+      product("Oud Najdia", "Frais · Aromatique · Boisé", "Une fraîcheur vive s’unit à des épices et à l’oud pour un parfum énergique au fond chaleureux.", "Citron, bergamote, menthe", "Cardamome, cannelle", "Oud, ambre, musc", "Généreux", "Forte", 35),
+      product("Bade'e Al Oud Sublime", "Fruité · Floral · Gourmand", "Pomme rouge croquante et fleurs délicates s’épanouissent sur une base vanillée, douce et addictive.", "Pomme, litchi", "Jasmin, rose", "Mousse, vanille, musc", "Généreux", "Modérée à forte", 48),
+      product("Shaghaf Oud", "Oud · Gourmand · Ambré", "Une rose généreuse plongée dans l’oud et la praline, pour une signature opulente qui dure.", "Safran", "Rose, oud", "Praline, vanille, bois", "Très intense", "Très forte", 58, "Icône"),
+      product("Shaghaf Oud Azraq", "Miel · Oud · Épicé", "Le miel doré rencontre l’oud et les épices dans un sillage riche, chaleureux et profondément séduisant.", "Miel, oud", "Cannelle, ambre", "Vanille, cuir, bois", "Très intense", "Très forte", 62),
+      product("Casablanca", "Fruité · Gourmand · Boisé", "Une pomme juteuse, une prune veloutée et une vanille ambrée composent une gourmandise de soirée.", "Raisin, pomme", "Patchouli, prune", "Caramel, ambre, bois", "Généreux", "Forte", 49),
+      product("Afnan 9PM", "Fruité · Épicé · Vanillé", "Pomme croquante et épices douces ouvrent sur une vanille ambrée taillée pour les nuits qui s’étirent.", "Pomme, cannelle, bergamote", "Fleur d’oranger, lavande", "Vanille, fève tonka, ambre", "Généreux", "Forte", 48, "Best-seller"),
+      product("Afnan Turathi Blue", "Agrumes · Ambré · Boisé", "Des agrumes éclatants plongent dans un cœur ambré, puis laissent une trace boisée et contemporaine.", "Mandarine, agrumes", "Ambre, épices", "Bois, musc, patchouli", "Généreux", "Forte", 52),
+      product("Afnan Supremacy Not Only Intense", "Fruité · Boisé · Chypré", "Un départ fruité intense, un cœur aromatique et un fond boisé sophistiqué : présence garantie.", "Ananas, bergamote, pomme", "Bouleau, poivre, lavande", "Musc, ambre, mousse", "Très intense", "Très forte", 59),
+      product("Armaf Club de Nuit Intense Man", "Agrumes · Fumé · Boisé", "Les agrumes fusent, les bois fumés prennent le relais : un classique affirmé au sillage reconnaissable.", "Citron, ananas, bergamote", "Bouleau, jasmin, rose", "Musc, ambre, patchouli", "Intense", "Forte", 46, "Classique"),
+      product("Armaf Club de Nuit Woman", "Agrumes · Floral · Boisé", "Une ouverture pétillante rejoint un bouquet floral élégant, soutenu par un fond boisé sensuel.", "Orange, pamplemousse, pêche", "Rose, jasmin, géranium", "Patchouli, musc, vanille", "Généreux", "Modérée à forte", 43),
+      product("Armaf Odyssey Homme", "Vanillé · Épicé · Ambré", "La vanille crémeuse et les épices dessinent un sillage enveloppant, moderne et résolument nocturne.", "Poivre, ambre", "Iris, épices", "Vanille, cuir, bois", "Intense", "Forte", 45),
+      product("Orientica Amber Rouge", "Safran · Ambre · Floral", "Safran lumineux, jasmin délicat et ambre sensuel : un accord précieux qui capte tous les regards.", "Safran, jasmin", "Ambre gris, bois ambrés", "Mousse, résines, musc", "Très généreux", "Très forte", 69, "Signature")
+    ];
+    const oils = [
+      product("Musc Tahara", "Musc blanc · Poudré", "Un musc propre et cotonneux, délicatement poudré : quelques gouttes suffisent pour un voile intime.", "Aldéhydes doux", "Fleur blanche, coton", "Musc blanc, vanille", "Intime", "Proche de la peau", 18, "Concentré · 6 ml"),
+      product("Oud Royal", "Oud · Boisé · Ambré", "Un oud profond et résineux, relevé d’épices chaudes : une goutte, et l’Orient s’invite.", "Safran, poivre", "Oud, rose sombre", "Ambre, bois fumés", "Intense", "Modérée, longue tenue", 24, "Concentré · 6 ml"),
+      product("Rose de Damas", "Floral · Rosé · Musqué", "La rose veloutée se pose sur un cœur musqué pour une élégance florale qui se porte de près.", "Litchi, bergamote", "Rose de Damas, pivoine", "Musc blanc, cèdre", "Modéré", "Proche à modérée", 20, "Concentré · 6 ml"),
+      product("Ambre Précieux", "Ambré · Vanillé · Résineux", "Un ambre doré et doux, traversé de résines et de vanille : chaleureux comme une étoffe précieuse.", "Bergamote, safran", "Benjoin, labdanum", "Vanille, ambre, musc", "Généreux", "Modérée", 21, "Concentré · 6 ml"),
+      product("Vanille Orientale", "Vanillé · Gourmand · Boisé", "Une vanille riche et enveloppante, moins sucre que peau, avec une profondeur boisée irrésistible.", "Cardamome", "Vanille, fève tonka", "Santal, ambre", "Généreux", "Proche à modérée", 19, "Concentré · 6 ml"),
+      product("Musc Blanc", "Musc · Frais · Poudré", "Un accord frais et aérien qui évoque le linge propre et la peau douce, sans jamais l’alourdir.", "Néroli, agrumes", "Fleurs blanches, iris", "Musc blanc, cèdre", "Doux", "Intime", 17, "Concentré · 6 ml"),
+      product("Bakhoor", "Fumé · Épicé · Ambré", "Les volutes du bakhoor en version huile : encens, bois et épices pour un sillage mystérieux.", "Encens, safran", "Rose, bois fumés", "Oud, ambre, résines", "Intense", "Modérée", 22, "Concentré · 6 ml"),
+      product("Jasmin de Nuit", "Floral · Blanc · Sensuel", "Un jasmin nocturne, opulent et velouté, équilibré par des bois tendres et un musc soyeux.", "Fleur d’oranger", "Jasmin sambac, tubéreuse", "Musc, santal", "Généreux", "Modérée", 20, "Concentré · 6 ml"),
+      product("Musc Jamid", "Musc · Ambré · Oriental", "Un musc chaud et rond, ponctué de fleurs et d’ambre : la tradition orientale en format nomade.", "Rose, épices douces", "Musc, fleurs blanches", "Ambre, vanille", "Généreux", "Proche à modérée", 19, "Concentré · 6 ml"),
+      product("Oud du Cambodge", "Oud · Boisé · Cuiré", "Sombre et précieux, cet accord d’oud laisse une empreinte cuirée, boisée et inoubliable.", "Poivre noir, résines", "Oud, cuir souple", "Bois fumés, ambre, musc", "Très intense", "Modérée, très longue tenue", 25, "Concentré · 6 ml")
+    ];
+    const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+    const packshot = (item, index, type) => {
+      const shade = packshotColors[index % packshotColors.length];
+      const oil = type === "oil";
+      const bottle = oil
+        ? `<rect x="295" y="350" width="210" height="375" rx="34" fill="url(#glass)" stroke="#d8c49d" stroke-width="4"/><rect x="345" y="290" width="110" height="70" rx="9" fill="#c6a56a"/><rect x="352" y="215" width="96" height="80" rx="8" fill="#322a26"/>`
+        : `<rect x="365" y="210" width="70" height="115" rx="10" fill="#c6a56a"/><rect x="342" y="130" width="116" height="85" rx="8" fill="#322a26"/><path d="M280 340 Q280 310 320 300 L350 285 L350 320 L450 320 L450 285 L480 300 Q520 310 520 340 L545 390 L545 745 Q545 785 505 785 L295 785 Q255 785 255 745 L255 390Z" fill="url(#glass)" stroke="#d8c49d" stroke-width="5"/>`;
+      const size = item.name.length > 22 ? 18 : item.name.length > 15 ? 22 : 27;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+        <defs><linearGradient id="back" x2="0" y2="1"><stop stop-color="#f8f3e9"/><stop offset="1" stop-color="#e7ddcd"/></linearGradient>
+        <linearGradient id="glass" x2="1" y2="0"><stop stop-color="${shade}" stop-opacity=".82"/><stop offset=".48" stop-color="#d8b27b" stop-opacity=".96"/><stop offset="1" stop-color="${shade}"/></linearGradient>
+        <linearGradient id="gold" x2="1"><stop stop-color="#ad8652"/><stop offset=".5" stop-color="#f0d7a4"/><stop offset="1" stop-color="#987443"/></linearGradient>
+        <filter id="shadow" x="-.5" y="-.2" width="2" height="1.5"><feGaussianBlur stdDeviation="18"/></filter></defs>
+        <rect width="800" height="1000" fill="url(#back)"/><circle cx="400" cy="435" r="290" fill="#fffaf0" opacity=".58"/>
+        <ellipse cx="400" cy="830" rx="230" ry="28" fill="#544537" opacity=".2" filter="url(#shadow)"/>
+        ${bottle}
+        <rect x="${oil ? 310 : 275}" y="${oil ? 470 : 430}" width="${oil ? 180 : 250}" height="${oil ? 180 : 230}" rx="3" fill="#f3ead9" stroke="url(#gold)" stroke-width="3"/>
+        <text x="400" y="${oil ? 515 : 480}" text-anchor="middle" fill="#826744" font-family="Georgia,serif" font-size="17" letter-spacing="4">NATUR-ELLE</text>
+        <path d="M${oil ? 345 : 310} ${oil ? 530 : 500}H${oil ? 455 : 490}" stroke="#c5a16b" stroke-width="1"/>
+        <text x="400" y="${oil ? 565 : 548}" text-anchor="middle" fill="#302720" font-family="Georgia,serif" font-size="${size}">${escapeHTML(item.name)}</text>
+        <text x="400" y="${oil ? 605 : 590}" text-anchor="middle" fill="#806b52" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">${oil ? "HUILE PARFUMÉE · 6 ML" : "EAU DE PARFUM · 100 ML"}</text>
+        <path d="M${oil ? 345 : 310} ${oil ? 625 : 615}H${oil ? 455 : 490}" stroke="#c5a16b" stroke-width="1"/>
+        <text x="400" y="910" text-anchor="middle" fill="#8b7964" font-family="Arial,sans-serif" font-size="12" letter-spacing="5">ESSENCES D’ORIENT</text>
+      </svg>`;
+      return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    };
+    const formatPrice = (price) => new Intl.NumberFormat("fr-CH", {
+      style: "currency", currency: "CHF", minimumFractionDigits: 2
+    }).format(price);
+    const renderCard = (item, index, type) => {
+      const id = `${type}-${index}`;
+      const name = escapeHTML(item.name);
+      const image = packshot(item, index, type);
+      return `<article class="product-card" data-product-id="${id}">
+        <div class="product-image">
+          <button class="product-open" type="button" data-open-product="${id}" aria-label="Voir la fiche de ${name}">
+            <img class="packshot" src="${image}" alt="Packshot du parfum ${name}" loading="lazy">
+          </button>
+          <span class="product-tag">${escapeHTML(item.tag)}</span>
+        </div>
+        <div class="product-info">
+          <p class="product-family">${escapeHTML(item.family)}</p>
+          <h3><button class="product-title-button" type="button" data-open-product="${id}">${name}</button></h3>
+          <div class="product-bottom"><span class="price">${formatPrice(item.price)}</span>
+            <button class="add-button" type="button" data-product="${name}">Ajouter au panier</button>
+          </div>
+        </div>
+      </article>`;
+    };
+    const perfumeGrid = document.querySelector("#perfumes-grid");
+    const oilGrid = document.querySelector("#oils-grid");
+    perfumeGrid.innerHTML = perfumes.map((item, index) => renderCard(item, index, "perfume")).join("");
+    oilGrid.innerHTML = oils.map((item, index) => renderCard(item, index, "oil")).join("");
+
     const cartCount = document.querySelector(".cart-count");
     const cartButton = document.querySelector(".cart-button");
     const toast = document.querySelector(".toast");
+    const productDialog = document.querySelector(".product-dialog");
+    const dialogContent = document.querySelector(".dialog-content");
     let itemCount = 0;
     let toastTimer;
 
-    document.querySelectorAll(".add-button").forEach((button) => {
-      button.addEventListener("click", () => {
-        itemCount += 1;
-        cartCount.textContent = itemCount;
-        cartButton.setAttribute("aria-label", `Panier, ${itemCount} article${itemCount > 1 ? "s" : ""}`);
-        toast.textContent = `${button.dataset.product} ajouté au panier`;
-        toast.classList.add("visible");
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
-      });
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+    };
+    const addToCart = (name) => {
+      itemCount += 1;
+      cartCount.textContent = itemCount;
+      cartButton.setAttribute("aria-label", `Panier, ${itemCount} article${itemCount > 1 ? "s" : ""}`);
+      showToast(`${name} ajouté au panier`);
+    };
+    const findProduct = (id) => {
+      const [type, indexValue] = id.split("-");
+      const index = Number(indexValue);
+      return type === "oil" ? oils[index] : perfumes[index];
+    };
+    const openProduct = (id) => {
+      const item = findProduct(id);
+      if (!item) return;
+      const type = id.startsWith("oil-") ? "oil" : "perfume";
+      const image = packshot(item, Number(id.split("-")[1]), type);
+      dialogContent.innerHTML = `<div class="dialog-image"><img src="${image}" alt="Packshot du parfum ${escapeHTML(item.name)}"></div>
+        <div class="dialog-copy">
+          <p class="eyebrow">${escapeHTML(item.family)}</p>
+          <h2 id="dialog-title">${escapeHTML(item.name)}</h2>
+          <p class="product-description">${escapeHTML(item.description)}</p>
+          <h3 class="product-notes-title">Pyramide olfactive</h3>
+          <dl class="product-notes">
+            <div><dt>Tête :</dt> <dd>${escapeHTML(item.notes[0])}</dd></div>
+            <div><dt>Cœur :</dt> <dd>${escapeHTML(item.notes[1])}</dd></div>
+            <div><dt>Fond :</dt> <dd>${escapeHTML(item.notes[2])}</dd></div>
+          </dl>
+          <dl class="dialog-performance">
+            <div><dt>Sillage</dt><dd>${escapeHTML(item.sillage)}</dd></div>
+            <div><dt>Projection</dt><dd>${escapeHTML(item.projection)}</dd></div>
+          </dl>
+          <div class="dialog-purchase"><span class="price">${formatPrice(item.price)}</span>
+            <button class="button dialog-add" type="button" data-product="${escapeHTML(item.name)}">Ajouter au panier</button>
+          </div>
+        </div>`;
+      productDialog.showModal();
+    };
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const openButton = target.closest("[data-open-product]");
+      if (openButton) {
+        openProduct(openButton.dataset.openProduct);
+        return;
+      }
+      const addButton = target.closest(".add-button, .dialog-add");
+      if (addButton) addToCart(addButton.dataset.product);
+    });
+    document.querySelector(".dialog-close").addEventListener("click", () => productDialog.close());
+    productDialog.addEventListener("click", (event) => {
+      if (event.target === productDialog) productDialog.close();
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
