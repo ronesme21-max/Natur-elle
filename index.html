@@ -88,6 +88,7 @@
     }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover { color: var(--gold); }
+    .mobile-nav { display: none; }
     .cart-button {
       display: flex;
       align-items: center;
@@ -724,10 +725,33 @@
       .newsletter, .site-footer { padding-right: 5%; padding-left: 5%; }
     }
     @media (max-width: 560px) {
-      .announcement { font-size: .59rem; letter-spacing: .08em; }
+      .announcement { padding: 9px 14px; font-size: .57rem; letter-spacing: .05em; }
       .site-header { min-height: 70px; padding: 0 18px; }
       .brand-name { font-size: 1.55rem; }
       .nav-links { display: none; }
+      .mobile-nav { position: relative; display: block; }
+      .mobile-nav summary {
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        cursor: pointer;
+        font-size: .7rem;
+        list-style: none;
+      }
+      .mobile-nav summary::-webkit-details-marker { display: none; }
+      .mobile-nav-links {
+        position: absolute;
+        z-index: 4;
+        top: calc(100% + 9px);
+        right: 0;
+        display: grid;
+        min-width: 190px;
+        padding: 7px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+      }
+      .mobile-nav-links a { padding: 11px 12px; font-size: .76rem; }
       .cart-button { padding-left: 0; }
       .hero { grid-template-columns: 1fr; }
       .hero-copy { padding: 68px 25px 22px; }
@@ -743,7 +767,7 @@
       .benefit { justify-content: flex-start; }
       .benefit + .benefit { padding-top: 12px; border-top: 1px solid var(--line); border-left: 0; }
       .collection { padding-top: 70px; padding-bottom: 75px; }
-      .section-heading { align-items: start; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
       .products { gap: 28px 13px; }
       .product-image { height: 54vw; }
       .product-info h3 { font-size: 1.08rem; }
@@ -758,6 +782,7 @@
       .cart-item img { width: 56px; height: 64px; }
       .cart-controls { gap: 5px; }
       .collection-subsection + .collection-subsection { margin-top: 56px; }
+      .exclusive-subsection { padding: 20px 14px; }
       .story { grid-template-columns: 1fr; }
       .story-photo { min-height: 275px; }
       .story-copy { padding: 46px 25px 54px; }
@@ -791,6 +816,17 @@
       <a href="#histoire">Notre univers</a>
       <a href="#horaires">Nous trouver</a>
     </nav>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav class="mobile-nav-links" aria-label="Navigation mobile">
+        <a href="#parfums">Les parfums</a>
+        <a href="#natur-elle">Collection exclusive</a>
+        <a href="#huiles">Les huiles</a>
+        <a href="#comprendre">Comprendre</a>
+        <a href="#histoire">Notre univers</a>
+        <a href="#horaires">Nous trouver</a>
+      </nav>
+    </details>
     <button class="cart-button" type="button" aria-label="Panier, 0 article">
       Panier <span class="cart-count" aria-live="polite">0</span>
     </button>
