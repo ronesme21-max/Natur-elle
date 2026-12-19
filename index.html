@@ -60,6 +60,7 @@
       border-bottom: 1px solid var(--line);
       background: var(--paper);
     }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
     .brand {
       display: inline-flex;
       flex-direction: column;
@@ -108,6 +109,14 @@
       color: white;
       background: var(--plum);
       font-size: .65rem;
+    }
+    .account-button {
+      padding: 10px 0;
+      border: 0;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      font-size: .72rem;
     }
     .hero {
       position: relative;
@@ -512,6 +521,65 @@
       transition: opacity .2s ease, transform .2s ease;
     }
     .toast.visible { opacity: 1; transform: translateY(0); }
+    .account-dialog {
+      width: min(440px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      padding: 30px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .25);
+    }
+    .account-dialog::backdrop { background: rgba(25, 20, 17, .65); }
+    .account-dialog h2 {
+      margin: 0 35px 22px 0;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+    }
+    .account-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+    .account-form { display: grid; gap: 15px; }
+    .account-form[hidden], #account-signed-in[hidden] { display: none; }
+    .account-form label { display: grid; gap: 7px; color: #544a42; font-size: .75rem; }
+    .account-form input {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: white;
+      font: inherit;
+    }
+    .account-form .button { width: 100%; }
+    .account-switch {
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      color: #694b2e;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      font-size: .75rem;
+    }
+    .account-message {
+      min-height: 1.4em;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+    .account-message[data-error="true"] { color: #9c3029; }
+    #account-signed-in { display: grid; gap: 16px; }
+    #account-signed-in p { margin: 0; color: var(--muted); font-size: .85rem; }
     @media (max-width: 800px) {
       .site-header { padding: 0 5%; }
       .nav-links { gap: 19px; }
@@ -531,6 +599,8 @@
       .site-header { min-height: 70px; padding: 0 18px; }
       .brand-name { font-size: 1.55rem; }
       .nav-links { display: none; }
+      .header-actions { gap: 12px; }
+      .account-button, .cart-button { font-size: .66rem; }
       .cart-button { padding-left: 0; }
       .hero { grid-template-columns: 1fr; }
       .hero-copy { padding: 68px 25px 22px; }
@@ -581,10 +651,39 @@
       <a href="#histoire">Notre univers</a>
       <a href="#horaires">Nous trouver</a>
     </nav>
-    <button class="cart-button" type="button" aria-label="Panier, 0 article">
-      Panier <span class="cart-count" aria-live="polite">0</span>
-    </button>
+    <div class="header-actions">
+      <button class="account-button" id="account-open" type="button">Mon compte</button>
+      <button class="cart-button" type="button" aria-label="Panier, 0 article">
+        Panier <span class="cart-count" aria-live="polite">0</span>
+      </button>
+    </div>
   </header>
+
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <button class="account-close" id="account-close" type="button" aria-label="Fermer">×</button>
+    <h2 id="account-title">Mon compte</h2>
+    <form class="account-form" id="account-form">
+      <label id="account-name-field" hidden>
+        Nom complet
+        <input id="account-name" name="name" autocomplete="name" maxlength="120">
+      </label>
+      <label>
+        Adresse e-mail
+        <input id="account-email" name="email" type="email" autocomplete="email" required maxlength="254">
+      </label>
+      <label>
+        Mot de passe
+        <input id="account-password" name="password" type="password" autocomplete="current-password" required minlength="8">
+      </label>
+      <button class="button" id="account-submit" type="submit">Se connecter</button>
+      <button class="account-switch" id="account-switch" type="button">Créer un compte</button>
+    </form>
+    <div id="account-signed-in" hidden>
+      <p id="account-email-display"></p>
+      <button class="button" id="account-sign-out" type="button">Se déconnecter</button>
+    </div>
+    <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+  </dialog>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -856,12 +955,142 @@
     par Dev Jadiya, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "https://VOTRE-PROJET.supabase.co";
+    const SUPABASE_ANON_KEY = "VOTRE-CLE-PUBLIQUE";
     const cartCount = document.querySelector(".cart-count");
     const cartButton = document.querySelector(".cart-button");
     const toast = document.querySelector(".toast");
+    const accountDialog = document.querySelector("#account-dialog");
+    const accountForm = document.querySelector("#account-form");
+    const accountMessage = document.querySelector("#account-message");
+    const accountNameField = document.querySelector("#account-name-field");
+    const accountSwitch = document.querySelector("#account-switch");
+    const accountSubmit = document.querySelector("#account-submit");
+    const accountSignedIn = document.querySelector("#account-signed-in");
+    let isSignUp = false;
+    let supabaseClient;
     let itemCount = 0;
     let toastTimer;
+
+    function setAccountMessage(message, isError = false) {
+      accountMessage.textContent = message;
+      accountMessage.dataset.error = String(isError);
+    }
+
+    function setAccountMode(signUp) {
+      isSignUp = signUp;
+      accountNameField.hidden = !signUp;
+      document.querySelector("#account-name").required = signUp;
+      document.querySelector("#account-password").autocomplete = signUp ? "new-password" : "current-password";
+      accountSubmit.textContent = signUp ? "Créer mon compte" : "Se connecter";
+      accountSwitch.textContent = signUp ? "J’ai déjà un compte" : "Créer un compte";
+      setAccountMessage("");
+    }
+
+    async function updateAccount(user) {
+      const signedIn = Boolean(user);
+      accountForm.hidden = signedIn;
+      accountSignedIn.hidden = !signedIn;
+      if (user) {
+        document.querySelector("#account-email-display").textContent = user.email;
+        document.querySelector("#account-title").textContent = user.user_metadata?.full_name || "Mon compte";
+        try {
+          const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("full_name")
+            .eq("id", user.id)
+            .single();
+          if (error) throw error;
+          if (data.full_name) document.querySelector("#account-title").textContent = data.full_name;
+        } catch (error) {
+          setAccountMessage(error.message || "Impossible de charger votre profil.", true);
+        }
+      } else {
+        document.querySelector("#account-title").textContent = "Mon compte";
+      }
+    }
+
+    document.querySelector("#account-open").addEventListener("click", () => {
+      accountDialog.showModal();
+      if (supabaseClient) {
+        setAccountMessage("");
+      } else {
+        const message = window.supabase
+          ? "Configurez l’URL et la clé publique Supabase dans index.html pour activer les comptes."
+          : "La bibliothèque Supabase n’a pas pu être chargée. Vérifiez votre connexion puis réessayez.";
+        setAccountMessage(message, true);
+      }
+    });
+    document.querySelector("#account-close").addEventListener("click", () => accountDialog.close());
+    accountDialog.addEventListener("click", (event) => {
+      if (event.target === accountDialog) accountDialog.close();
+    });
+    accountSwitch.addEventListener("click", () => setAccountMode(!isSignUp));
+
+    if (!SUPABASE_URL.includes("VOTRE-PROJET") && !SUPABASE_ANON_KEY.includes("VOTRE-CLE")) {
+      if (window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          supabaseClient.auth.onAuthStateChange((_event, session) => {
+            window.setTimeout(() => {
+              updateAccount(session?.user);
+            }, 0);
+          });
+        } catch (error) {
+          setAccountMessage(error.message || "La configuration Supabase est invalide.", true);
+        }
+      } else {
+        setAccountMessage("La bibliothèque Supabase n’a pas pu être chargée.", true);
+      }
+    }
+
+    accountForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabaseClient) {
+        setAccountMessage("Configurez d’abord Supabase pour activer les comptes.", true);
+        return;
+      }
+
+      accountSubmit.disabled = true;
+      setAccountMessage("");
+      const email = document.querySelector("#account-email").value.trim();
+      const password = document.querySelector("#account-password").value;
+
+      try {
+        const result = isSignUp
+          ? await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name: document.querySelector("#account-name").value.trim() } }
+            })
+          : await supabaseClient.auth.signInWithPassword({ email, password });
+
+        if (result.error) throw result.error;
+        if (isSignUp && !result.data.session) {
+          setAccountMessage("Compte créé. Vérifiez votre e-mail pour confirmer l’inscription.");
+        } else {
+          accountDialog.close();
+          accountForm.reset();
+          setAccountMode(false);
+        }
+      } catch (error) {
+        setAccountMessage(error.message || "Une erreur est survenue. Réessayez.", true);
+      } finally {
+        accountSubmit.disabled = false;
+      }
+    });
+
+    document.querySelector("#account-sign-out").addEventListener("click", async () => {
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        setAccountMessage("Vous êtes déconnecté.");
+      } catch (error) {
+        setAccountMessage(error.message || "La déconnexion a échoué.", true);
+      }
+    });
 
     document.querySelectorAll(".add-button").forEach((button) => {
       button.addEventListener("click", () => {
